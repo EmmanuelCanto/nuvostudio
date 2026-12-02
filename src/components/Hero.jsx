@@ -42,11 +42,13 @@ export default function Hero() {
         <div className="hero-grid">
           <div className="hero-id" style={{ '--i': 0 }}>
             <p className="hero-name"><Nuvo /></p>
-            <p className="hero-role">Edición, motion graphics y web con ojos nuevos</p>
+            <p className="hero-role">Una mirada creativa. Muchas formas de contar.</p>
           </div>
           <h1 className="giant"><span className="w" style={{ '--i': 1 }}>Editamos</span> <em className="w" style={{ '--i': 2 }}>videos</em></h1>
           <div className="hero-cta" style={{ '--i': 3 }}>
-            <p className="lead">Somos una pareja de editores de video. Tú grabas; nosotros cortamos, subtitulamos y animamos con motion graphics para que tu negocio se vea, se escuche y se recuerde. También hacemos páginas web y homenajes de voz, siempre con cuidado.</p>
+            <p className="lead">Somos una pareja de creativos que combina mercadotecnia, publicidad y tecnología para darle forma a lo que quieres contar. Tú grabas; nosotros editamos, subtitulamos y animamos, cuidando tu estilo y cada detalle.</p>
+            <p className="lead">Creamos contenido que se ve, se escucha y se recuerda, para que puedas dedicar más tiempo a tus ideas y dejar la edición en nuestras manos.</p>
+            <p className="hero-fast">Tu video editado en <em>menos de 24 horas</em></p>
             <div className="btns">
               <a className="btn btn-w" href="#contacto">Cuéntanos tu idea</a>
               <a className="btn btn-ow" href="#servicios">Ver servicios</a>

@@ -17,7 +17,7 @@ const f = (s: number) => Math.round(s * FPS);
 
 // Segundo del pico dentro de cada archivo (igual que src/audio/sfxMap.js de la página)
 const PEAK: Record<string, number> = {
-  "projector-draw": 3.34, "camera-flash": 0.02, shutter: 0.05, "click-1": 1.66, "click-2": 0.1, "click-3": 0.05,
+  "camera-flash": 0.02, shutter: 0.05, "click-1": 1.66, "click-2": 0.1, "click-3": 0.05,
   "riser-reverse": 0.93, "ui-aparicion-2": 0.05, "ui-click-soft": 0.05, "ui-cli": 0.05, "ui-aparicion-1": 0.05, "ui-aparicion-3": 0.05, "ui-aparicion-4": 0.05,
   burbuja: 0.05, "ui-down": 0.05, "beep-gleam": 0.1, coins: 0.15, woosh: 0.5, "woosh-2": 0.58, "woosh-rapido": 0.46,
   "woosh-fast": 0.43, "woosh-bomb": 0.14, glitch: 0.05, "glitch-ligero": 0.05, "pop-1": 0.05, "pop-2": 0.05, "pop-3": 0.05,
@@ -30,12 +30,11 @@ const SFX: { t: number; sfx: string; gain: number }[] = [
   { t: 2.97, sfx: "pop-1", gain: 0.55 }, // retención
   { t: 4.68, sfx: "ui-cli", gain: 0.6 }, // se marcan los silencios
   { t: 5.02, sfx: "shutter", gain: 0.4 }, // corte
-  { t: 5.65, sfx: "glitch-ligero", gain: 0.8 }, // fuera muletillas
   { t: 6.42, sfx: "ui-aparicion-3", gain: 0.45 }, // escena de subtítulos
   { t: 7.2, sfx: "click-1", gain: 0.8 }, // "palabra"
   { t: 7.74, sfx: "click-2", gain: 0.55 }, // "por"
   { t: 8.36, sfx: "click-3", gain: 0.55 }, // "palabra"
-  { t: 9.55, sfx: "projector-draw", gain: 0.4 }, // se dibuja la curva
+  { t: 9.55, sfx: "glitch-ligero", gain: 0.6 }, // se dibuja la curva
   { t: 9.97, sfx: "pop-2", gain: 0.45 }, // keyframes
   { t: 10.58, sfx: "coins", gain: 0.4 }, // cifra
   { t: 11.17, sfx: "beep-gleam", gain: 0.6 }, // brillo "motion graphics"

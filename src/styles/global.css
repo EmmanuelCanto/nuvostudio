@@ -599,3 +599,12 @@ html.loading,html.loading body{overflow:hidden}
 @keyframes ldHop{0%,100%{transform:none}45%{transform:translateY(-14%)}}
 @keyframes ldDot{0%,30%,100%{transform:none}8%{transform:translateY(-60%) scale(1.05)}16%{transform:translateY(0) scaleX(1.15) scaleY(.85)}22%{transform:translateY(-15%)}}
 @media (prefers-reduced-motion:reduce){.loader *{animation:none!important}}
+
+/* ---------- Palabras destacadas de los títulos (h2 em) en azul ---------- */
+h2 em{color:#1079ff}
+
+/* ---------- Inicio: tiempo de edición ---------- */
+.hero-cta .lead + .lead{margin-top:-.4rem}
+.hero-fast{margin:0 0 1.4rem;font-size:.95rem;color:#C2CBE6;display:flex;align-items:center;gap:.55rem}
+.hero-fast::before{content:"";width:9px;height:9px;background:#1079ff;transform:rotate(45deg);flex:none}
+.hero-fast em{font-family:var(--serif);font-style:italic;font-size:1.25em;color:#4D9BFF}
