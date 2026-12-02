@@ -175,9 +175,9 @@ export default function Edicion() {
           </div>
         </div>
         <div className="ai2">
-          <div><h3>Edición <em>a mano</em></h3><p>Cada corte, subtítulo y animación lo decidimos nosotros, cuadro por cuadro.</p></div>
-          <div><h3>Sonido <em>cuidado</em></h3><p>Limpiamos tu audio y mezclamos música y efectos siempre por debajo de tu voz.</p></div>
-          <div className="both"><h3>Tú <em>apruebas</em></h3><p>Te mandamos una versión para revisar y hacemos los ajustes que necesites antes de la entrega final.</p></div>
+          <div><h3>Edición <em>a mano</em></h3><p>Cada corte, subtítulo y animación lo decidimos nosotros.</p></div>
+          <div><h3>Sonido <em>cuidado</em></h3><p>Limpiamos tu audio, mezclamos música y agregamos efectos de sonido, siempre cuidando que tu voz se escuche clara.</p></div>
+          <div className="both"><h3>Tú <em>apruebas</em></h3><p>Te mandamos una versión para revisar. Incluimos hasta dos rondas de ajustes antes de la entrega final.</p></div>
         </div>
       </div>
     </section>

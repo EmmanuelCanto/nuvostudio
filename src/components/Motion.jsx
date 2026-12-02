@@ -51,7 +51,7 @@ export default function Motion() {
         <div className="body">
           <span className="blue-rule"></span>
           <h2>Videos que se entienden <em>en segundos</em>.</h2>
-          <p>Reels, anuncios y videos explicativos con motion graphics: animamos lo que dices con líneas, cifras, iconos y texto, y lo mezclamos con música y efectos. Listos para Instagram, TikTok, Facebook o tu pantalla en sucursal.</p>
+          <p>Reels, anuncios y videos explicativos con motion graphics: animamos lo que dices con líneas, cifras, iconos, imágenes, videos y texto. También podemos integrar contenido generado con IA para complementar tus grabaciones. Lo mezclamos con música y efectos, y te lo entregamos listo para Instagram, TikTok, Facebook o tu pantalla en sucursal.</p>
           <ul className="slashes"><li>Reels</li><li>Anuncios</li><li>Explainers</li><li>Subtítulos</li></ul>
           <ol className="flow" id="flow" ref={flowRef} aria-label="Pasos de un video">
             <li><strong>Tu video</strong>Lo que grabaste o tu audio</li>

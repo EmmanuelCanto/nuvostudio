@@ -3,9 +3,11 @@ import { videos, videoTabs } from '../data/site.js';
 import { qa, reduceMotion } from '../scenes/anim.js';
 import Nuvo from './Nuvo.jsx';
 import { useScreenLeave } from '../screens.js';
+import engine from '../audio/engine.js';
 
-// Reproductor oficial de TikTok, sin descripción ni música encima y sin sugerencias al final.
-const ttSrc = (id) => 'https://www.tiktok.com/player/v1/' + id + '?music_info=0&description=0&rel=0&autoplay=0&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=1&closed_caption=1&native_context_menu=0';
+// Reproductor oficial de TikTok: arranca solo y en silencio (vista previa inmediata), sin descripción ni sugerencias.
+const ttUrl = (id) => 'https://www.tiktok.com/@emmanuelcanto/video/' + id;
+const ttSrc = (id) => 'https://www.tiktok.com/player/v1/' + id + '?music_info=0&description=0&rel=0&autoplay=1&muted=1&controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=0&loop=1&closed_caption=1&native_context_menu=0';
 
 /* Galería: lista en src/data/site.js.
    - src = video propio (autoplay sin sonido al entrar en pantalla; clic = alternar sonido, uno a la vez)
@@ -47,6 +49,15 @@ export default function VideosGallery() {
   }, []);
 
   // Al salir de esta sección se pausan los videos (propios y de TikTok)
+  // Al volver a esta sección, los TikTok siguen reproduciéndose (en silencio)
+  useEffect(() => engine.onScreen((active) => {
+    const el = root.current, scr = el && el.closest('.screen');
+    if (!scr || active !== scr) return;
+    qa(el, '.vid-m iframe').forEach((fr) => {
+      try { fr.contentWindow.postMessage({ type: 'play', value: null, 'x-tiktok-player': true }, '*'); } catch (e) { /* noop */ }
+    });
+  }), []);
+
   useScreenLeave(root, () => {
     const el = root.current;
     if (!el) return;
@@ -73,7 +84,7 @@ export default function VideosGallery() {
             <figure className="vid" data-cat={v.cat} key={i} hidden={!(f === 'all' || v.cat === f)}>
               {v.tiktok ? (
                 <div className="vid-m tt">
-                  <iframe src={ttSrc(v.tiktok)} title={v.title} loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
+                  <iframe src={ttSrc(v.tiktok)} title={v.title} loading="eager" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen />
                   <span className="cat">{catLabel(v.cat)}</span>
                 </div>
               ) : (
@@ -85,7 +96,7 @@ export default function VideosGallery() {
                 <span className="snd">Sin sonido</span>
               </div>
               )}
-              <figcaption><b>{v.title}</b><span>{v.sub}</span></figcaption>
+              <figcaption><b>{v.title}</b><span>{v.sub}</span>{v.tiktok && <a className="vid-tt" href={ttUrl(v.tiktok)} target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a>}</figcaption>
             </figure>
           ))}
         </div>
