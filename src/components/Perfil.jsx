@@ -9,7 +9,7 @@ import Nuvo from './Nuvo.jsx';
 /* Vista de perfil / CV, misma plantilla para ambos fundadores (datos en src/data/site.js) */
 const NODES = [{ x: 20, y: 245, s: 16, fill: '#0B0B14' }, { x: 295, y: 152, s: 16, fill: '#0B0B14' }, { x: 600, y: 50, s: 14, fill: '#0658F9' }];
 
-export default function Perfil({ founder: f, index, viewRef }) {
+export default function Perfil({ founder: f, index }) {
   const ref = useRef(null);
   const n = index + 1;
   /* ---- Perfiles: curva de trayectoria (una sola vez) ---- */
@@ -30,7 +30,7 @@ export default function Perfil({ founder: f, index, viewRef }) {
   });
   const [c0, c1, c2] = f.career;
   return (
-    <div className="view light" id={'view-' + f.id} data-view={f.id} ref={viewRef} hidden>
+    <div className="view light" id={'view-' + f.id} data-view={f.id} hidden>
       <div className="cv">
         <div className="wrap">
           <div className="meta"><span><Nuvo star={false} /> <span className="it">nuestros</span> perfiles</span></div>

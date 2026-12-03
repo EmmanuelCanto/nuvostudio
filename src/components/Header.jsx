@@ -8,6 +8,10 @@ export default function Header() {
   // el menú se cierra al navegar (igual que route() en el original)
   useEffect(() => { const h = () => setOpen(false); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   const { enabled, toggle } = useAudio();
+  // página actual (la avisa el router) para marcar el enlace del menú
+  const [page, setPage] = useState('inicio');
+  useEffect(() => { const h = (e) => setPage(e.detail); window.addEventListener('viewchange', h); return () => window.removeEventListener('viewchange', h); }, []);
+  const pageOf = (href) => { const id = href.slice(1); if (document.getElementById('view-' + id)) return id; const el = document.getElementById(id); const v = el && el.closest('.view'); return v ? v.dataset.view : ''; };
   return (
     <header className="top">
       <div className="wrap">
@@ -25,7 +29,7 @@ export default function Header() {
           <button className="menu-btn" id="menuBtn" type="button" aria-expanded={open ? 'true' : 'false'} aria-controls="nav" onClick={() => setOpen((o) => !o)}>Menú</button>
         </div>
         <nav className={'nav' + (open ? ' open' : '')} id="nav" aria-label="Principal" onClick={(e) => { if (e.target.closest('a')) setOpen(false); }}>
-          {nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+          {nav.map((n) => <a key={n.href} href={n.href} aria-current={pageOf(n.href) === page ? 'page' : undefined}>{n.label}</a>)}
           <a className="cta" href="#contacto">Cotizar</a>
         </nav>
       </div>

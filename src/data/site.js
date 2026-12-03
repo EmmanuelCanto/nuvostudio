@@ -33,6 +33,15 @@ export const contact = {
 
 export const titles = {
   home: 'nüvo — Estudio de edición de video',
+  inicio: 'nüvo — Estudio de edición de video',
+  servicios: 'Servicios · nüvo',
+  edicion: 'Edición de video · nüvo',
+  videos: 'Videos · nüvo',
+  paquetes: 'Paquetes · nüvo',
+  voces: 'Voces que regresan · nüvo',
+  nosotros: 'Nosotros · nüvo',
+  preguntas: 'Preguntas frecuentes · nüvo',
+  contacto: 'Contacto · nüvo',
   'perfil-1': 'Emmanuel Canto · nüvo',
   'perfil-2': 'María José Hernández · nüvo',
 };
@@ -44,7 +53,6 @@ export const nav = [
   { href: '#portafolio', label: 'Videos' },
   { href: '#paquetes', label: 'Paquetes' },
   { href: '#voces', label: 'Voces' },
-  { href: '#precios', label: 'Precios' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#faq', label: 'Preguntas' },
 ];
@@ -96,16 +104,38 @@ export const voices = {
   },
 };
 
-/* ---------- Paquetes de edición ---------- */
+/* ---------- Paquetes de edición ----------
+   unit: precio por video (opcional). custom: tarjeta de cotización personalizada. */
 export const packages = [
-  { title: 'Edición', who: 'Tú grabas, nosotros editamos', amount: '$600', per: 'por video de hasta 60 s',
-    items: ['Cortes y ritmo', 'Subtítulos animados', 'Música y efectos', 'Paquete de 8 videos: $4,400 MXN'], cta: 'Cotizar edición' },
-  { title: 'Edición + motion', who: 'Tus videos con motion graphics', amount: '$1,200', per: 'por video de hasta 60 s',
-    items: ['Todo lo de Edición', 'Motion graphics que animan lo que dices', 'Portada del video', 'Paquete de 8 videos: $8,800 MXN'], cta: 'Cotizar edición' },
-  { title: 'Plan mensual', who: 'Para negocios que publican seguido', amount: '$8,000', per: 'al mes', hl: true, flag: 'El más completo',
-    items: ['8 videos editados al mes', 'Edición con motion graphics', 'Portada para cada video', 'Formatos para cada plataforma', 'Entregas cada semana', 'Prioridad en tiempos de entrega'], cta: 'Quiero un plan' },
-  { title: 'Marca personal', who: 'Para quien sale a cámara', amount: '$12,000', per: 'al mes',
-    items: ['Todo lo del Plan mensual', '12 videos editados al mes', 'Motion graphics avanzados', 'Subtítulos con el estilo de tu marca'], cta: 'Quiero un plan' },
+  { title: 'A tu ritmo', who: 'Una idea, un video. Nosotros lo editamos.', amount: '$450', per: 'por video',
+    items: ['1 video editado de hasta 30 segundos.', 'Cortes, ritmo y transiciones.', 'Subtítulos animados.', 'Música y efectos de sonido.', 'Dos revisiones con ajustes.', 'Formato vertical listo para publicar.'],
+    cta: 'Quiero mi video' },
+  { title: 'Presencia', who: 'Dale espacio a tu contenido cada semana.', amount: '$1,760', per: 'al mes', unit: '$440 por video',
+    items: ['4 videos editados de hasta 30 segundos.', 'Cortes, subtítulos, música y efectos.', 'Textos y elementos gráficos sencillos con el estilo de tu marca.', 'Una portada para cada video.', 'Dos revisiones con ajustes por video.', 'Entregas distribuidas durante el mes.'],
+    cta: 'Quiero este paquete' },
+  { title: 'Constancia', who: 'Más contenido, menos tiempo editando.', amount: '$3,360', per: 'al mes', unit: '$420 por video',
+    items: ['8 videos editados de hasta 30 segundos.', 'Cortes, subtítulos, música y efectos.', 'Textos y elementos gráficos sencillos con el estilo de tu marca.', 'Una portada para cada video.', 'Dos revisiones con ajustes por video.', 'Entregas distribuidas durante el mes.'],
+    cta: 'Quiero este paquete' },
+  { title: 'Impulso', who: 'Tus ideas siguen. Nosotros seguimos editando.', amount: '$4,800', per: 'al mes', unit: '$400 por video', hl: true, flag: 'Mejor precio por video',
+    items: ['12 videos editados de hasta 30 segundos.', 'Cortes, subtítulos, música y efectos.', 'Textos y elementos gráficos sencillos con el estilo de tu marca.', 'Una portada para cada video.', 'Dos revisiones con ajustes por video.', 'Entregas distribuidas durante el mes.'],
+    cta: 'Quiero este paquete' },
+];
+
+export const customPackage = {
+  title: 'A tu medida', who: 'Elige el contenido y el apoyo que necesitas.', amount: 'Cotización personalizada',
+  intro: 'Arma tu paquete y agrega los servicios que te ayuden a llevar tu contenido más lejos:',
+  items: ['Cantidad de videos a tu medida.', 'Redacción de copies para tus publicaciones.', 'Programación y publicación en tus redes.', 'Diseño de posts y carruseles.', 'Generación de imágenes o escenas con IA.', 'Animaciones y formatos adicionales.', 'Gestión de comunidad: atención de comentarios y mensajes.'],
+  cta: 'Personalizar mi paquete',
+  note: 'Cada servicio se cotiza según la cantidad de contenido, las redes y el nivel de atención que necesitas.',
+};
+
+// Condiciones (se muestran una sola vez, debajo de los paquetes)
+export const packageTerms = [
+  { k: 'Tú grabas, nosotros editamos.', v: 'Los paquetes de edición se trabajan con el material que nos compartes.' },
+  { k: 'Entrega.', v: 'Primera versión en 1 a 3 días hábiles por video, una vez recibido el material completo y confirmado el anticipo. En paquetes mensuales acordamos un calendario de entregas.' },
+  { k: 'Revisiones.', v: 'Dos revisiones incluidas por video. En cada revisión puedes reunir varios ajustes. A partir de la tercera, los cambios tienen un costo adicional.' },
+  { k: 'Pagos.', v: '50% para comenzar y 50% antes de entregar los archivos finales. En los planes mensuales, acordamos cómo se distribuyen los pagos y las entregas.' },
+  { k: 'Aparte.', v: 'Los videos de mayor duración, las animaciones complejas y el contenido generado con IA se cotizan por separado.' },
 ];
 
 /* ---------- Precios "desde" ---------- */

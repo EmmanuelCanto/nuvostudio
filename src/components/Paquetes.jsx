@@ -1,4 +1,4 @@
-import { packages } from '../data/site.js';
+import { packages, customPackage as cp, packageTerms } from '../data/site.js';
 import Nuvo from './Nuvo.jsx';
 
 export default function Paquetes() {
@@ -8,7 +8,7 @@ export default function Paquetes() {
         <div className="meta"><span><Nuvo star={false} /> <span className="it">paquetes</span> de edición</span></div>
         <div className="head">
           <h2>Paquetes de <em>edición</em>.</h2>
-          <p>Tú grabas; nosotros editamos. Elige videos sueltos o un plan mensual con entregas constantes para que nunca te quedes sin publicar.</p>
+          <p>Tú grabas; nosotros editamos. Elige un video suelto o un plan mensual con entregas constantes para que nunca te quedes sin publicar.</p>
         </div>
         <ol className="plan-flow" aria-label="Cómo editamos tus videos">
           <li><b>Recibimos</b><span>Tus clips tal como los grabaste.</span></li>
@@ -23,15 +23,31 @@ export default function Paquetes() {
               {p.flag && <span className="flag">{p.flag}</span>}
               <h3>{p.title}</h3>
               <p className="who">{p.who}</p>
-              <span className="from">Desde</span>
               <div className="amt">{p.amount} <small>MXN</small></div>
-              <p className="per">{p.per}</p>
+              <p className="per">{p.per}{p.unit && <> · <b>{p.unit}</b></>}</p>
               <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
               <a className={'btn ' + (p.hl ? 'btn-w' : 'btn-ok')} href="#contacto">{p.cta}</a>
             </div>
           ))}
         </div>
-        <p className="note"><b>Precios de referencia.</b> Cada plan se ajusta a tu negocio después de una llamada sin costo. Videos de más de 60 s o con animaciones especiales se cotizan aparte.</p>
+
+        <div className="price pk-custom">
+          <div className="pkc-head">
+            <h3>{cp.title}</h3>
+            <p className="who">{cp.who}</p>
+            <div className="pkc-amt">{cp.amount}</div>
+            <a className="btn btn-ok" href="#contacto">{cp.cta}</a>
+          </div>
+          <div className="pkc-body">
+            <p>{cp.intro}</p>
+            <ul>{cp.items.map((it) => <li key={it}>{it}</li>)}</ul>
+          </div>
+        </div>
+        <p className="pkc-note">{cp.note}</p>
+
+        <dl className="pk-terms">
+          {packageTerms.map((t) => <div key={t.k}><dt>{t.k}</dt><dd>{t.v}</dd></div>)}
+        </dl>
       </div>
     </section>
   );

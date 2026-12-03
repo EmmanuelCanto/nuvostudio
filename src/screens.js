@@ -102,13 +102,15 @@ export function initScreens() {
     const hash = a.getAttribute('href');
     if (hash.length < 2) return;
     const id = hash.slice(1);
-    const home = document.getElementById('view-home');
-    if (!home || home.hidden) return;                    // desde un perfil: el router cambia de vista
-    const target = id === 'inicio' ? null : document.getElementById(id);
-    if (id !== 'inicio' && (!target || !home.contains(target))) return;
+    // Enlace a otra página: lo resuelve el router (cambia de página). Solo se desliza dentro de la página visible.
+    const pageView = document.getElementById('view-' + id);
+    const target = pageView ? null : document.getElementById(id);
+    const view = pageView || (target && target.closest('.view'));
+    if (!view || view.hidden) return;
     e.preventDefault();
     if (location.hash !== hash) history.pushState(null, '', hash);
-    const y = target ? scrollYFor(target) : 0;
+    const first = view.querySelector('section, .hero');
+    const y = target && target !== first ? scrollYFor(target) : 0;
     animateTo(y, navDuration(Math.abs(y - window.pageYOffset)));
   }
 

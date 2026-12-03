@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { AudioProvider } from './audio/AudioProvider.jsx';
 import { createRouter } from './router.js';
 import { fitPills } from './scenes/anim.js';
@@ -13,9 +13,7 @@ import Edicion from './components/Edicion.jsx';
 import VideosGallery from './components/VideosGallery.jsx';
 import Paquetes from './components/Paquetes.jsx';
 import Voces from './components/Voces.jsx';
-import Web from './components/Web.jsx';
 import Proceso from './components/Proceso.jsx';
-import Precios from './components/Precios.jsx';
 import Nosotros from './components/Nosotros.jsx';
 import Faq from './components/Faq.jsx';
 import Contacto from './components/Contacto.jsx';
@@ -24,10 +22,9 @@ import Perfil from './components/Perfil.jsx';
 import Loader from './components/Loader.jsx';
 
 export default function App() {
-  const home = useRef(null), p1 = useRef(null), p2 = useRef(null);
 
   useEffect(() => {
-    const router = createRouter({ home: home.current, 'perfil-1': p1.current, 'perfil-2': p2.current });
+    const router = createRouter();
     // "Descargar CV" y enlaces de relleno con href="#": no hacen nada hasta que se reemplacen
     const onClick = (e) => { const a = e.target.closest ? e.target.closest('a[href="#"]') : null; if (a) e.preventDefault(); };
     document.addEventListener('click', onClick);
@@ -45,26 +42,27 @@ export default function App() {
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido">
-        {/* ======================= VISTA: INICIO ======================= */}
-        <div className="view" id="view-home" data-view="home" ref={home}>
-          {/* Cada .screen es una pantalla (ver src/screens.js) */}
+        {/* ======================= PÁGINAS (una por sección del menú) =======================
+            Cada .view es una página; el menú cambia de página (src/router.js).
+            Dentro de una página, cada .screen sigue siendo una pantalla (src/screens.js). */}
+        <div className="view" id="view-inicio" data-view="inicio">
           <div className="screen screen-hero"><Hero /><Trust /></div>
+          <div className="screen"><Proceso /></div>
+        </div>
+        <div className="view" id="view-servicios" data-view="servicios" hidden>
           <div className="screen"><ServicesIntro /></div>
           <div className="screen"><Motion /></div>
-          <div className="screen"><Edicion /></div>
-          <div className="screen"><VideosGallery /></div>
-          <div className="screen"><Paquetes /></div>
-          <div className="screen"><Voces /></div>
-          <div className="screen"><Web /></div>
-          <div className="screen"><Proceso /></div>
-          <div className="screen"><Precios /></div>
-          <div className="screen"><Nosotros /></div>
-          <div className="screen"><Faq /></div>
-          <div className="screen"><Contacto /></div>
         </div>
+        <div className="view" id="view-edicion" data-view="edicion" hidden><div className="screen"><Edicion /></div></div>
+        <div className="view" id="view-videos" data-view="videos" hidden><div className="screen"><VideosGallery /></div></div>
+        <div className="view" id="view-paquetes" data-view="paquetes" hidden><div className="screen"><Paquetes /></div></div>
+        <div className="view" id="view-voces" data-view="voces" hidden><div className="screen"><Voces /></div></div>
+        <div className="view" id="view-nosotros" data-view="nosotros" hidden><div className="screen"><Nosotros /></div></div>
+        <div className="view" id="view-preguntas" data-view="preguntas" hidden><div className="screen"><Faq /></div></div>
+        <div className="view" id="view-contacto" data-view="contacto" hidden><div className="screen"><Contacto /></div></div>
         {/* ======================= VISTAS: PERFIL 1 y 2 (datos en src/data/site.js) ======================= */}
-        <Perfil founder={founders[0]} index={0} viewRef={p1} />
-        <Perfil founder={founders[1]} index={1} viewRef={p2} />
+        <Perfil founder={founders[0]} index={0} />
+        <Perfil founder={founders[1]} index={1} />
       </main>
       <Footer />
     </AudioProvider>
