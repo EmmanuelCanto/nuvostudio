@@ -8,6 +8,7 @@ import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Trust from './components/Trust.jsx';
 import ServicesIntro from './components/ServicesIntro.jsx';
+import Servicios from './components/Servicios.jsx';
 import Motion from './components/Motion.jsx';
 import Edicion from './components/Edicion.jsx';
 import VideosGallery from './components/VideosGallery.jsx';
@@ -47,14 +48,13 @@ export default function App() {
             Dentro de una página, cada .screen sigue siendo una pantalla (src/screens.js). */}
         <div className="view" id="view-inicio" data-view="inicio">
           <div className="screen screen-hero"><Hero /><Trust /></div>
-          <div className="screen"><Proceso /></div>
-        </div>
-        <div className="view" id="view-servicios" data-view="servicios" hidden>
+          <div className="screen"><Edicion /></div>
           <div className="screen"><ServicesIntro /></div>
           <div className="screen"><Motion /></div>
+          <div className="screen"><Proceso /></div>
         </div>
-        <div className="view" id="view-edicion" data-view="edicion" hidden><div className="screen"><Edicion /></div></div>
-        <div className="view" id="view-videos" data-view="videos" hidden><div className="screen"><VideosGallery /></div></div>
+        <div className="view" id="view-servicios" data-view="servicios" hidden><div className="screen"><Servicios /></div></div>
+        <div className="view" id="view-clientes" data-view="clientes" hidden><div className="screen"><VideosGallery /></div></div>
         <div className="view" id="view-paquetes" data-view="paquetes" hidden><div className="screen"><Paquetes /></div></div>
         <div className="view" id="view-voces" data-view="voces" hidden><div className="screen"><Voces /></div></div>
         <div className="view" id="view-nosotros" data-view="nosotros" hidden><div className="screen"><Nosotros /></div></div>

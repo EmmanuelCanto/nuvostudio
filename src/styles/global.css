@@ -635,3 +635,14 @@ h2 em{color:#1079ff}
 /* ---------- Menú: página actual ---------- */
 .nav a[aria-current="page"]{color:#fff;position:relative}
 @media(min-width:980px){.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:#1079ff}}
+
+/* ---------- Página Servicios (Servicios.jsx) ---------- */
+.svc{list-style:none;margin:2.4rem 0 0;padding:0;display:grid;gap:1rem}
+@media(min-width:760px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.svc{grid-template-columns:repeat(3,1fr)}}
+.svc li{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .3s var(--ease),box-shadow .3s}
+.svc li:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(16,121,255,.45)}
+.svc-n{font-size:.85rem;font-weight:600;color:#1079ff;letter-spacing:.1em}
+.svc h3{font-size:1.45rem}
+.svc p{margin:0;color:var(--mute);font-size:.97rem}
+.svc a{margin-top:auto;padding-top:.6rem;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1.5px solid #1079ff;align-self:flex-start}

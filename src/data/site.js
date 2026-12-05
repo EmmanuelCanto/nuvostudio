@@ -36,7 +36,7 @@ export const titles = {
   inicio: 'nüvo — Estudio de edición de video',
   servicios: 'Servicios · nüvo',
   edicion: 'Edición de video · nüvo',
-  videos: 'Videos · nüvo',
+  clientes: 'Clientes · nüvo',
   paquetes: 'Paquetes · nüvo',
   voces: 'Voces que regresan · nüvo',
   nosotros: 'Nosotros · nüvo',
@@ -49,9 +49,8 @@ export const titles = {
 // Barra de navegación
 export const nav = [
   { href: '#servicios', label: 'Servicios' },
-  { href: '#edicion', label: 'Edición' },
-  { href: '#portafolio', label: 'Videos' },
   { href: '#paquetes', label: 'Paquetes' },
+  { href: '#portafolio', label: 'Clientes' },
   { href: '#voces', label: 'Voces' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#faq', label: 'Preguntas' },
@@ -59,6 +58,15 @@ export const nav = [
 
 // Ejemplo ilustrativo de la escena de marketing (no son datos reales)
 export const review = { initials: '[N]', business: '[Tu negocio]' };
+
+/* ---------- Servicios (página Servicios) ---------- */
+export const services = [
+  { n: '01', title: 'Edición de videos', desc: 'Cortes, ritmo, subtítulos animados, motion graphics, música y efectos. Tus grabaciones listas para TikTok, Reels y Shorts.', cta: 'Ver paquetes', href: '#paquetes' },
+  { n: '02', title: 'Generación de videos con IA', desc: 'Escenas, imágenes y clips generados con IA para complementar tus grabaciones o contar una idea sin necesidad de grabar.', cta: 'Cotizar', href: '#contacto' },
+  { n: '03', title: 'Generación de voces con IA', desc: 'Locuciones para tus videos y homenajes de voz, siempre con consentimiento y reglas claras.', cta: 'Ver voces', href: '#voces' },
+  { n: '04', title: 'Creación de páginas web', desc: 'Landing pages y sitios rápidos, pensados para el celular y conectados a tu WhatsApp.', cta: 'Cotizar', href: '#contacto' },
+  { n: '05', title: 'Paquetes personalizados', desc: 'Programación y publicación de contenido en tus redes, copies, diseño de posts y carruseles, y atención de comentarios y mensajes.', cta: 'Armar mi paquete', href: '#paquetes' },
+];
 
 /* ---------- Galería de videos ----------
    Dos formas de mostrar un video (usa una):
