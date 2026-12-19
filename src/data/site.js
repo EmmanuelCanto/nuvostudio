@@ -28,7 +28,7 @@ export const contact = {
   email: 'correo@agencia.com',          // correo real (para el enlace mailto:)
   emailLabel: '[correo@agencia.com]',   // texto que se muestra
   city: '[Ciudad]',
-  year: '[Año]',                        // pie de página: © [Año] nüvo
+  year: '2026',                         // pie de página: © 2026 nüvo
 };
 
 export const titles = {
@@ -43,11 +43,13 @@ export const titles = {
   preguntas: 'Preguntas frecuentes · nüvo',
   contacto: 'Contacto · nüvo',
   'perfil-1': 'Emmanuel Canto · nüvo',
+  politicas: 'Políticas de cookies, caché y privacidad · nüvo',
   'perfil-2': 'María José Hernández · nüvo',
 };
 
 // Barra de navegación
 export const nav = [
+  { href: '#inicio', label: 'Inicio' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#paquetes', label: 'Paquetes' },
   { href: '#portafolio', label: 'Clientes' },
@@ -85,19 +87,20 @@ export const videoTabs = [
 ];
 export const videos = [
   { title: 'Lluvia de peces', sub: 'Curiosidades · TikTok', cat: 'curiosidades', tiktok: '7705079202566982933' },
-  { title: 'David vs. Goliat', sub: 'Polígonos del Evangelio · TikTok', cat: 'poligonos', tiktok: '7706815052086529301' },
-  { title: '[Título del video 1]', sub: 'Puro motion graphics · TikTok', cat: 'motion', src: '' },
-  { title: '[Título del video 3]', sub: 'Hablando a cámara · Shorts', cat: 'camara', src: '' },
-  { title: '[Título del video 4]', sub: 'Puro motion graphics · Reels', cat: 'motion', src: '' },
-  { title: '[Título del video 6]', sub: 'Hablando a cámara · TikTok', cat: 'camara', src: '' },
+  { title: 'David vs. Goliat', sub: 'Polígonos del Evangelio · TikTok', cat: 'poligonos', tiktok: '7718117424834432277' },
+  { title: 'Correo en vuelo', sub: 'Motion graphics · Horizontal 16:9', cat: 'motion', token: '=Ejd', poster: '/media/v1.jpg', wide: true },
+  { title: 'Correo en vuelo (Vertical)', sub: 'Motion graphics · Reels / Shorts', cat: 'motion', token: '=Ijd', poster: '/media/v2.jpg' },
+  { title: 'Miyamoto vs kojiro', sub: 'Motion graphics · Horizontal 16:9', cat: 'motion', token: '=Mjd', poster: '/media/v3.jpg', wide: true },
+  { title: 'Motion Opus 5.5', sub: 'Motion graphics · Horizontal 16:9', cat: 'motion', token: '=Qjd', poster: '/media/v4.jpg', wide: true },
+  { title: 'Solstereo', sub: 'Motion graphics · Reels / Shorts', cat: 'motion', token: '=Ujd', poster: '/media/v5.jpg' },
 ];
 
 /* ---------- Video de la sección "Edición de video" ----------
    Hecho con Remotion (proyecto en video/nuvo-video). Lleva su propia voz
    (Richard la primera mitad, Daniela la segunda), efectos y subtítulos. */
 export const edicionVideo = {
-  src: '/videos/edicion-nuvo.mp4',
-  poster: '/videos/edicion-nuvo-poster.jpg',
+  token: '=Ajd',
+  poster: '/media/v0.jpg',
 };
 
 /* ---------- Voces (archivos en public/audio/voz/) ----------

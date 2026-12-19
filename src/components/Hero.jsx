@@ -7,7 +7,7 @@ import Pill from './Pill.jsx';
 import Ruler from './Ruler.jsx';
 import Nuvo from './Nuvo.jsx';
 
-export default function Hero() {
+export default function Hero({ scene = true }) {
   const ref = useRef(null);
   const times = useRef([]);
   /* ---- 01 Hero: curva S con pastillas ---- */
@@ -36,7 +36,7 @@ export default function Hero() {
   });
   const kf = <g className="kfp"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#fff" /></g>;
   return (
-    <div className="hero dark" id="inicio">
+    <div className={'hero dark' + (scene ? '' : ' hero-compact')} id="inicio">
       <div className="wrap">
         <div className="meta"><span><Nuvo star={false} /> <span className="it">estudio</span> de edición</span></div>
         <div className="hero-grid">
@@ -54,7 +54,7 @@ export default function Hero() {
               <a className="btn btn-ow" href="#servicios">Ver servicios</a>
             </div>
           </div>
-          <div className="hero-scene" id="sc-hero" ref={ref} role="img" aria-label="Curva de animación que sube sobre una cuadrícula y muestra los servicios: edición de video, motion graphics, homenajes de voz y sitios web">
+          {scene && <div className="hero-scene" id="sc-hero" ref={ref} role="img" aria-label="Curva de animación que sube sobre una cuadrícula y muestra los servicios: edición de video, motion graphics, homenajes de voz y sitios web">
             <svg viewBox="0 0 560 300" aria-hidden="true">
               <Grid grid="10,30,540,240,8,3" />
               <path className="dr curve" pathLength="1" d="M10 270 C 250 270, 310 30, 550 30" stroke="#4D8BFF" strokeWidth="3.5" />
@@ -66,10 +66,10 @@ export default function Hero() {
               <Pill x="286" y="60" r="-3">Sitios web</Pill>
               <Pill x="478" y="102" r="5">Edición de video</Pill>
             </svg>
-          </div>
+          </div>}
         </div>
       </div>
-      <Ruler />
+      {scene && <Ruler />}
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import engine from '../audio/engine.js';
-import { SFX_NAMES } from '../audio/sfxMap.js';
 import { edicionVideo } from '../data/site.js';
 import { STAR, LETTERS, BOX_FULL } from '../data/logo.js';
 
@@ -10,7 +9,7 @@ import { STAR, LETTERS, BOX_FULL } from '../data/logo.js';
   - Al terminar: cada letra da un pequeño salto y luego los dos puntos de la ü rebotan cada pocos segundos.
   - Debajo: "entra con audio o entra sin audio". El primer clic permite al navegador reproducir sonido.
 */
-const MIN_MS = 1400, MAX_MS = 6000;
+const MIN_MS = 0, MAX_MS = 600;
 const wait = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
 const DOTS = LETTERS.dots.split('Z').filter(Boolean).map((d) => d + 'Z');
 
@@ -23,10 +22,7 @@ export default function Loader() {
   useEffect(() => {
     document.documentElement.classList.add('loading');
     const tasks = [
-      document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((r) => (document.readyState === 'complete' ? r() : window.addEventListener('load', r, { once: true }))),
       new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = edicionVideo.poster; }),
-      ...SFX_NAMES.map((n) => fetch('/audio/sfx/' + n + '.mp3').then((x) => x.blob()).catch(() => {})),
     ];
     let done = 0, raf = 0, shown = 0, alive = true;
     tasks.forEach((t) => wait(Promise.resolve(t), MAX_MS).finally(() => { done++; }));

@@ -11,8 +11,11 @@ import { scrollYFor, scrollToY } from './screens.js';
     hash inválido          -> inicio
   Avisa con el evento "viewchange" (detail = nombre de la página) para marcar el menú.
 */
+const ALIASES = { portafolio: 'clientes', faq: 'preguntas', 'politica-etica': 'voces' };
+
 export function createRouter() {
   let current = null;
+  let pendingObserver = null;
   const reduce = reduceMotion();
   const views = () => Array.prototype.slice.call(document.querySelectorAll('.view'));
 
@@ -30,6 +33,7 @@ export function createRouter() {
   }
 
   function route() {
+    if (pendingObserver) { pendingObserver.disconnect(); pendingObserver = null; }
     let hash = (location.hash || '#inicio').replace(/^#/, '');
     if (!/^[a-z0-9-]+$/i.test(hash)) hash = 'inicio';
     let view = document.getElementById('view-' + hash);
@@ -37,6 +41,9 @@ export function createRouter() {
     if (!view) {
       target = document.getElementById(hash);
       view = target && target.closest('.view');
+    }
+    if (!view && ALIASES[hash]) {
+      view = document.getElementById('view-' + ALIASES[hash]);
     }
     if (!view) { view = document.getElementById('view-inicio'); target = null; }
     const changed = show(view);
@@ -46,8 +53,20 @@ export function createRouter() {
     if (changed) {
       window.scrollTo(0, 0);
       if (inner) requestAnimationFrame(() => requestAnimationFrame(() => scrollToY(scrollYFor(target), !reduce)));
-    } else {
+    } else if (target) {
       scrollToY(inner ? scrollYFor(target) : 0, !reduce);
+    } else {
+      scrollToY(0, !reduce);
+    }
+    if (!target && ALIASES[hash] && hash !== ALIASES[hash]) {
+      pendingObserver = new MutationObserver(() => {
+        const el = document.getElementById(hash);
+        if (!el) return;
+        pendingObserver.disconnect();
+        pendingObserver = null;
+        requestAnimationFrame(() => scrollToY(scrollYFor(el), !reduce));
+      });
+      pendingObserver.observe(view, { childList: true, subtree: true });
     }
   }
   return { route, show };
